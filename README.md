@@ -1,10 +1,11 @@
 <h1 align="center">ChemRad-OCSR</h1>
 <p align="center"><strong>Radiochemistry-oriented chemical structure recognition with Qwen3-VL</strong></p>
 <p align="center">
-  <a href="https://huggingface.co/DUTAOZHANG/ChemRad-OCSR">Model weights</a> ·
-  <a href="https://huggingface.co/datasets/DUTAOZHANG/ChemRad-OCSR-Training">Training data</a> ·
-  <a href="https://huggingface.co/datasets/DUTAOZHANG/ChemRad-Benchmark">Evaluation benchmark</a> ·
-  <a href="#try-the-recorded-conversation">Run the demo</a>
+  <a href="https://huggingface.co/DUTAOZHANG/ChemRad-OCSR">[🤗 Model]</a> &nbsp;
+  <a href="https://huggingface.co/datasets/DUTAOZHANG/ChemRad-OCSR-Training">[🗂️ Training Data]</a> &nbsp;
+  <a href="https://huggingface.co/datasets/DUTAOZHANG/ChemRad-Benchmark">[📊 Benchmark]</a> &nbsp;
+  <a href="#try-the-recorded-conversation">[💬 Chat Demo]</a> &nbsp;
+  <a href="#run-live-inference">[🚀 Inference]</a>
 </p>
 
 Upload a chemical structure diagram, obtain its SMILES, and ask a follow-up question in the same conversation. ChemRad-OCSR routes structure transcription to a specialist adapter and general dialogue to the shared Qwen3-VL-4B-Instruct backbone.
