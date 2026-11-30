@@ -1,17 +1,33 @@
-# ChemRad-OCSR
+<h1 align="center">ChemRad-OCSR</h1>
+<p align="center"><strong>Radiochemistry-oriented chemical structure recognition with Qwen3-VL</strong></p>
+<p align="center">
+  <a href="https://huggingface.co/DUTAOZHANG/ChemRad-OCSR">Model weights</a> ·
+  <a href="https://huggingface.co/datasets/DUTAOZHANG/ChemRad-OCSR-Training">Training data</a> ·
+  <a href="https://huggingface.co/datasets/DUTAOZHANG/ChemRad-Benchmark">Evaluation benchmark</a> ·
+  <a href="#try-the-recorded-conversation">Run the demo</a>
+</p>
 
-ChemRad-OCSR reads chemical structure diagrams and generates SMILES using a radiochemistry-adapted Qwen3-VL-4B-Instruct model. The multi-turn demo lets a user ask a question, transcribe an uploaded diagram and discuss the predicted structure in the same conversation.
+Upload a chemical structure diagram, obtain its SMILES, and ask a follow-up question in the same conversation. ChemRad-OCSR routes structure transcription to a specialist adapter and general dialogue to the shared Qwen3-VL-4B-Instruct backbone.
 
-| Resource | Contents |
-| --- | --- |
-| [ChemRad-OCSR adapter](https://huggingface.co/DUTAOZHANG/ChemRad-OCSR) | Specialist LoRA weights |
-| [Training data](https://huggingface.co/datasets/DUTAOZHANG/ChemRad-OCSR-Training) | Replay, 1M domain and 3M symbol-aware training pools |
-| [Evaluation benchmark](https://huggingface.co/datasets/DUTAOZHANG/ChemRad-Benchmark) | Evaluation manifests |
-| [Evaluation repository](https://github.com/zh19980811/chemrad-evaluation) | Metric definitions and scoring tools |
+## Architecture
+
+[![ChemRad-OCSR training and inference. Panel a shows mixed replay and reference-guided training of the LoRA adapter. Panel b shows request routing and reuse of the dialogue prefix during specialist decoding.](docs/figures/architecture.png)](docs/figures/architecture.pdf)
+
+**a · Training.** General and radiochemistry-related image–SMILES pairs are used to train the adapter on a frozen backbone. Alongside cross-entropy, reference-guided symbol penalties discourage next-token predictions from structural-symbol categories absent from the reference SMILES.
+
+**b · Inference.** The router uses the current request and, for structure transcription, an image classifier to select the generation path. When aLoRA activates, specialist decoding can reuse the attention keys and values of the preceding adapter-independent text prefix. [View the vector figure (PDF)](docs/figures/architecture.pdf)
 
 ## Try the recorded conversation
 
-From the repository root, run the following commands. The recorded four-turn example runs on CPU without model weights. It shows the input image, predicted SMILES, selected route and number of reused prefix tokens. The final two prompts are abbreviated for display.
+In the recorded example, the user starts with a reading-comprehension question, then asks the model to transcribe this diagram.
+
+| Input diagram | Specialist prediction |
+| :---: | --- |
+| <img src="demo/example.png" alt="Chemical structure diagram with a sulfur-35 label" width="160"> | <code>C(C(C(=O)O)N)[35SH]</code> |
+
+The model reuses 148 prefix tokens on the recognition turn. Back in dialogue mode, it answers the original question and reproduces the predicted SMILES when asked. [View the recorded outputs](demo/example.json)
+
+Replay all four turns on CPU without downloading the model weights. Run these commands from the repository root. The demo abbreviates the final two prompts for display.
 
 ```sh
 python -m pip install streamlit==1.45.1 Pillow rdkit
@@ -48,4 +64,4 @@ python -m pip install -r evaluation/requirements.txt
 python evaluation/evaluate_primary.py evaluation/examples/reference.csv evaluation/examples/predictions.csv
 ```
 
-The primary evaluator reports canonical exact match, SMILES validity and mean Tanimoto similarity with their sample counts. See `evaluation/evaluate_structural.py` and `evaluation/evaluate_attributes.py` for structural and attribute-level diagnostics.
+The primary evaluator reports canonical exact match, SMILES validity and mean Tanimoto similarity with their sample counts. The [evaluation repository](https://github.com/zh19980811/chemrad-evaluation) documents the metric definitions. The [structural evaluator](evaluation/evaluate_structural.py) and [attribute evaluator](evaluation/evaluate_attributes.py) provide more detailed diagnostics.
