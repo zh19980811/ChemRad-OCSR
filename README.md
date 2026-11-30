@@ -18,6 +18,12 @@ Upload a chemical structure diagram, obtain its SMILES, and ask a follow-up ques
 
 **b · Inference.** The router uses the current request and, for structure transcription, an image classifier to select the generation path. When aLoRA activates, specialist decoding can reuse the attention keys and values of the preceding adapter-independent text prefix. [View the vector figure (PDF)](docs/figures/architecture.pdf)
 
+## Model comparison
+
+[![Canonical exact match on 3,704 structures from the combined radiochemistry-related evaluation set. ChemRad-OCSR scores 67.85% and DECIMER scores 14.77%.](docs/figures/combined3704.png)](docs/figures/combined3704.pdf)
+
+On the combined set in Table 5-4, ChemRad-OCSR exactly matched **2,513 of 3,704 structures (67.85%)**. DECIMER, the highest-scoring external model on this set, matched **547 (14.77%)**. Each unique canonical isomeric SMILES contributes once after deduplication across the five component lists. [Counts for all eight models](docs/figures/combined3704.csv)
+
 ## Try the recorded conversation
 
 In the recorded example, the user starts with a reading-comprehension question, then asks the model to transcribe this diagram.
