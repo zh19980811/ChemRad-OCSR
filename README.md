@@ -20,9 +20,14 @@ Upload a chemical structure diagram, obtain its SMILES, and ask a follow-up ques
 
 ## Model comparison
 
-[![Canonical exact match on 3,704 structures from the combined radiochemistry-related evaluation set. ChemRad-OCSR scores 67.85% and DECIMER scores 14.77%.](docs/figures/combined3704.png)](docs/figures/combined3704.pdf)
+| General OCSR | Radiochemistry |
+| :---: | :---: |
+| [![Ten-dataset macro-average. MolScribe scores 76.1%, MolSight 75.6% and ChemRad-OCSR 72.0%.](docs/figures/general10.png)](docs/figures/general10.pdf) | [![Canonical exact match on 3,704 unique structures. ChemRad-OCSR scores 67.85% and DECIMER scores 14.77%.](docs/figures/combined3704.png)](docs/figures/combined3704.pdf) |
+| [Per-dataset scores](docs/figures/general10.csv) | [Correct counts and denominators](docs/figures/combined3704.csv) |
 
-On the combined set in Table 5-4, ChemRad-OCSR exactly matched **2,513 of 3,704 structures (67.85%)**. DECIMER, the highest-scoring external model on this set, matched **547 (14.77%)**. Each unique canonical isomeric SMILES contributes once after deduplication across the five component lists. [Counts for all eight models](docs/figures/combined3704.csv)
+Across the ten general OCSR datasets, ChemRad-OCSR ranks third of eight models (**72.0%**), behind MolScribe (**76.1%**) and MolSight (**75.6%**). Each dataset contributes equally to the mean, calculated from the reported per-dataset percentages.
+
+On the combined radiochemistry set, ChemRad-OCSR ranks first with **2,513/3,704** exact matches (**67.85%**), followed by DECIMER with **547/3,704** (**14.77%**). Each unique canonical isomeric SMILES contributes once after deduplication across the five component lists.
 
 ## Try the recorded conversation
 
