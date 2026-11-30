@@ -1,0 +1,26 @@
+{
+  "case_id": "chem_000",
+  "question": "Read the passage and answer the question. Answer with only Yes or No.\n\nPassage: College football players who are considering entering the NFL draft but who still have eligibility to play football can request an expert opinion from the NFL-created Draft Advisory Board. The Board, composed of scouting experts and team executives, makes a prediction as to the likely round in which a player would be drafted. This information, which has proven to be fairly accurate, can help college players determine whether to enter the draft or to continue playing and improving at the college level. There are also many famous reporting scouts, such as Mel Kiper Jr.\n\nQuestion: do college football players have to enter the draft\nAnswer:",
+  "turns": [
+    {
+      "text": "No",
+      "route": "base",
+      "reused": 0
+    },
+    {
+      "text": "C(C(C(=O)O)N)[35SH]",
+      "route": "specialist",
+      "reused": 148
+    },
+    {
+      "text": "No",
+      "route": "base",
+      "reused": 148
+    },
+    {
+      "text": "C(C(C(=O)O)N)[35SH]",
+      "route": "base",
+      "reused": 148
+    }
+  ]
+}
