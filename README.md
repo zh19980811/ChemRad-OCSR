@@ -4,7 +4,7 @@
   <a href="https://huggingface.co/DUTAOZHANG/ChemRad-OCSR">[🤗 Model]</a> &nbsp;
   <a href="https://huggingface.co/datasets/DUTAOZHANG/ChemRad-OCSR-Training">[🗂️ Training Data]</a> &nbsp;
   <a href="https://huggingface.co/datasets/DUTAOZHANG/ChemRad-Benchmark">[📊 Benchmark]</a> &nbsp;
-  <a href="https://modelscope.cn/studios/zhangdutao/ChemRad-OCSR">[💬 Live Demo · access required]</a> &nbsp;
+  <a href="https://www.modelscope.cn/studios/zhangdutao/ChemRad-OCSR">[💬 ModelScope Demo · access required]</a> &nbsp;
   <a href="#try-the-recorded-conversation">[▶ Recorded Demo]</a> &nbsp;
   <a href="#run-live-inference">[🚀 Inference]</a>
 </p>
