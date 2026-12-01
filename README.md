@@ -4,11 +4,14 @@
   <a href="https://huggingface.co/DUTAOZHANG/ChemRad-OCSR">[🤗 Model]</a> &nbsp;
   <a href="https://huggingface.co/datasets/DUTAOZHANG/ChemRad-OCSR-Training">[🗂️ Training Data]</a> &nbsp;
   <a href="https://huggingface.co/datasets/DUTAOZHANG/ChemRad-Benchmark">[📊 Benchmark]</a> &nbsp;
-  <a href="#try-the-recorded-conversation">[💬 Chat Demo]</a> &nbsp;
+  <a href="https://modelscope.cn/studios/zhangdutao/ChemRad-OCSR">[💬 Live Demo · access required]</a> &nbsp;
+  <a href="#try-the-recorded-conversation">[▶ Recorded Demo]</a> &nbsp;
   <a href="#run-live-inference">[🚀 Inference]</a>
 </p>
 
 Upload a chemical structure diagram, obtain its SMILES, and ask a follow-up question in the same conversation. ChemRad-OCSR routes structure transcription to a specialist adapter and general dialogue to the shared Qwen3-VL-4B-Instruct backbone.
+
+For a challenging radiometal example, try the lutetium-177 DOTATATE structural formula from the LUTATHERA prescribing information. The diagram includes the labeled metal center, a DOTA chelator, and a cyclic peptide with a disulfide bond. [Structure image (JPG)](https://dailymed.nlm.nih.gov/dailymed/image.cfm?name=structure.jpg&setid=72d1a024-00b7-418a-b36e-b2cb48f2ab55) · [DailyMed source](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72d1a024-00b7-418a-b36e-b2cb48f2ab55)
 
 ## Architecture
 
