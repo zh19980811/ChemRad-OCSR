@@ -16,7 +16,7 @@ def load_engine():
 
 
 def message(role, text, image=None):
-    parts = [{"type": "image", "image": Path(image).resolve().as_uri()}] if image else []
+    parts = [{"type": "image", "image": str(Path(image).resolve())}] if image else []
     return {"role": role, "content": parts + [{"type": "text", "text": text}]}
 
 

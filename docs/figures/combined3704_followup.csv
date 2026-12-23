@@ -1,0 +1,11 @@
+model,correct,total
+ChemRad-OCSR (original),2513,3704
+DECIMER,547,3704
+MolScribe,186,3704
+MolNexTR,134,3704
+MolGrapher,50,3704
+Img2Mol (local),33,3704
+MolSight,5,3704
+Qwen3-VL-4B,2,3704
+COMO (full),432,3704
+ChemRad-OCSR (640 px),2731,3704

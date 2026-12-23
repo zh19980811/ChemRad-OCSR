@@ -7,13 +7,17 @@ from .cache_bridge import CacheBridge
 import hashlib
 
 
-def load(BASE, ADAPTER):
+def verify_adapter(ADAPTER):
     with (Path(ADAPTER) / 'adapter_model.safetensors').open('rb') as stream:
         digest = hashlib.sha256()
         for block in iter(lambda: stream.read(1048576), b''):
             digest.update(block)
     if digest.hexdigest() != '9d418dc7ee7deac5a8a03fff8628c36df26083e04238f60e00433a93a2047dc5':
         raise ValueError('Expected the ChemRad-OCSR paper adapter.')
+
+
+def load(BASE, ADAPTER):
+    verify_adapter(ADAPTER)
     p=AutoProcessor.from_pretrained(BASE,min_pixels=784,max_pixels=262144,local_files_only=True)
     b=Qwen3VLForConditionalGeneration.from_pretrained(BASE,torch_dtype=torch.float16,
         device_map={'':'cuda:0'},attn_implementation='sdpa',local_files_only=True).eval()

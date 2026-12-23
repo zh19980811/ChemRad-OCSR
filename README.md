@@ -23,6 +23,51 @@ For a challenging radiometal example, try the lutetium-177 DOTATATE structural f
 
 ## Model comparison
 
+**v1.1.0 follow-up.** [Try the optional 640 px input](#run-live-inference) with the same adapter weights. The default command still uses the original inference settings. Both ChemRad entries below use the same checkpoint.
+
+| General OCSR | Combined radiochemistry and long-sequence set |
+| :---: | :---: |
+| [![Ten-dataset macro-average. COMO 82.02%, ChemRad at 640 px 77.53%, original ChemRad 72.01%.](docs/figures/general10_followup.png)](docs/figures/general10_followup.pdf) | [![Exact match on 3,704 unique structures. ChemRad at 640 px 73.73%, original ChemRad 67.85%, COMO 11.66%.](docs/figures/combined3704_followup.png)](docs/figures/combined3704_followup.pdf) |
+| [Correct counts by dataset](docs/figures/general10_counts.csv) | [Correct counts and denominators](docs/figures/combined3704_followup.csv) |
+
+Across ten general datasets, **COMO leads at 82.02%**, followed by **ChemRad-OCSR at 640 px with 77.53%**. Direct resizing increased ChemRad's score on Staker from 51.79% to 81.50%. On the deduplicated set of 3,704 structures, ChemRad at 640 px ranked first with **2,731 correct (73.73%)**, up from 2,513 (67.85%).
+
+### Preprocessing and COMO postprocessing
+
+We evaluated three preprocessing options on the same 61,281 records across 17 test lists without retraining. Each column reports **canonical exact match (%)**, averaged equally over its datasets using unrounded counts. The overall mean gives one vote to each of the 17 datasets.
+
+| Model and inference setting | General (10) | Specialist (4) | Long SMILES (3) | All (17) |
+| :--- | ---: | ---: | ---: | ---: |
+| ChemRad-OCSR, original | 72.01 | **72.95** | 33.89 | 65.51 |
+| ChemRad-OCSR, direct resize to 640 px | 77.53 | 71.78 | **55.33** | **72.26** |
+| ChemRad-OCSR, crop and resize | 76.79 | 69.94 | 52.78 | 70.94 |
+| ChemRad-OCSR, crop, resize and thicken strokes | 75.96 | 69.51 | 50.00 | 69.86 |
+| ChemRad-OCSR, original + COMO text processing | 72.10 | 72.45 | 33.89 | 65.44 |
+| COMO, raw output | 70.93 | 17.70 | 32.67 | 51.65 |
+| COMO, text processing only | 75.32 | 17.47 | 32.67 | 54.18 |
+| COMO, full pipeline | **82.02** | 20.90 | 54.89 | 62.85 |
+
+**Why keep the original setting?** Direct resizing improved Radio2746 from 2,019 to 2,090 correct, but reduced Radio95 from 56 to 51 and ChemDraw100 from 83 to 80. The four-set specialist mean fell by 1.17 percentage points. The 3,704-structure chart uses a different sample mix and weights each unique structure equally.
+
+**What does COMO add?** In our runs of [COMO](https://doi.org/10.1186/s13321-026-01363-7) (v1.3.3), the general mean rose from 70.93% to 75.32% after text processing and reached 82.02% with the full pipeline. The latter uses predicted atom coordinates and bonds to reconstruct stereochemistry. ChemRad outputs SMILES directly, so we could apply only the text-processing stage to its predictions.
+
+[Per-dataset counts for all eight settings](docs/figures/comparison17.csv) · [Rebuild both rankings and print the table with R](docs/figures/plot_followup.R)
+
+<details>
+<summary>Evaluation details and reproducibility</summary>
+
+- The specialist datasets are Radio95, ChemDraw100, PubChem300 and Radio2746. The three long-sequence lists each contain 300 records and may include structures without radioactive labels. The 3,704-structure set combines Radio2746, PubChem300 and the three long-sequence lists after deduplication. It overlaps the 17 datasets and has no extra vote in the table. [Counts by source and paired changes](docs/figures/combined3704_sources.csv)
+- We screened preprocessing options on 100 images each from Staker, RDKit and ACS. The full-list results include those images. These are exploratory follow-up results. Each row uses a single setting across all datasets.
+- The crop variants bound pixels with grayscale values below 215, add a white margin of 4% of the longer side (at least 3 px), then resize to 640 px. The thickened variant also applies a 2 × 2 erosion to the RGB image. Only the direct resize is exposed in the CLI.
+- We compared canonical isomeric SMILES with RDKit. Both models used greedy decoding, with a 384-token limit for ChemRad and a length limit of 500 for COMO. The COMO scores come from our runs on these lists. The COMO checkpoint was `final.pth` (SHA-256 `d34fbcec2223fbab1d239c596518bc9e1fbccd93bdb1610224ca12d91a97b867`).
+- For the updated general ranking, we aligned MolSight's Indigo and ChemDraw predictions by image ID and verified the reference SMILES on all 5,704 matched records per dataset. This retained 5,379 and 5,288 correct predictions, respectively. The original figures below retain the reported scores based on 5,719 records per dataset. Qwen3-VL-4B denotes the Instruct backbone without the adapter.
+- Run `Rscript docs/figures/plot_followup.R` from the repository root to regenerate the PNGs and PDFs from the counts. Run `Rscript docs/figures/plot_benchmarks.R` for the original figures.
+
+</details>
+
+<details>
+<summary>Original paper comparison and figures (eight models)</summary>
+
 | General OCSR | Radiochemistry |
 | :---: | :---: |
 | [![Ten-dataset macro-average. MolScribe scores 76.1%, MolSight 75.6% and ChemRad-OCSR 72.0%.](docs/figures/general10.png)](docs/figures/general10.pdf) | [![Canonical exact match on 3,704 unique structures. ChemRad-OCSR scores 67.85% and DECIMER scores 14.77%.](docs/figures/combined3704.png)](docs/figures/combined3704.pdf) |
@@ -31,6 +76,8 @@ For a challenging radiometal example, try the lutetium-177 DOTATATE structural f
 Across the ten general OCSR datasets, ChemRad-OCSR ranks third of eight models (**72.0%**), behind MolScribe (**76.1%**) and MolSight (**75.6%**). Each dataset contributes equally to the mean, calculated from the reported per-dataset percentages.
 
 On the combined radiochemistry set, ChemRad-OCSR ranks first with **2,513/3,704** exact matches (**67.85%**), followed by DECIMER with **547/3,704** (**14.77%**). Each unique canonical isomeric SMILES contributes once after deduplication across the five component lists.
+
+</details>
 
 ## Try the recorded conversation
 
@@ -65,6 +112,16 @@ To transcribe one structure using ordinary LoRA and greedy decoding, run:
 ```sh
 python -m inference.recognize demo/example.png
 ```
+
+For the optional **640 px** follow-up setting, run
+
+```sh
+python -m inference.recognize demo/example.png --fit640
+```
+
+The default path uses the original processor bounds of 784 to 262,144 pixels. With `--fit640`, Pillow applies EXIF orientation, converts to RGB and uses Lanczos resampling to set the longer side to 640 px, scaling the shorter side proportionally with an 8 px minimum. Qwen's processor then applies its own default bounds and grid alignment. This option does not crop or pad the image. It prints the first nonempty output line.
+
+Both commands use the same ordinary LoRA weights, transcription prompt and greedy decoding limit of 384 new tokens. The recorded conversation uses a different decoding procedure, so its prediction can differ from either command.
 
 For multi-turn inference, launch the Streamlit app and select **Live conversation**. Ask a text question, then attach a diagram and request its SMILES. A follow-up text question can refer to the predicted string in the conversation history. **Auto** uses the request and image classifier to select the route. The manual **Recognition** and **Dialogue** modes can run without the classifier.
 
